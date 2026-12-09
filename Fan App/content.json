@@ -32,8 +32,8 @@
   "live": {
     "enabled": true,
     "status": "live",
-    "watch_url": "https://livemixtapes.com/embed/60608?theme=dark\"></iframe>",
-    "description": "STREET MOTION VOL. 1 is a collab compilation project presented by IMNIT Records & Alamo Allstars LLC, hosted by DJ IMNIT & DJ Alamo.\n\nBringing together 20 carefully selected artists from across the country and around the world, Street Motion Vol. 1 is built on one common vision: keeping the mixtape culture alive, restoring the excitement of discovering new music, and creating a platform for talented artists to have their voices heard.\n\nWith each record personally selected to contribute to the overall sound and direction of the project, this compilation delivers a diverse collection of artists, styles, and sounds, all brought together under one project. From established talent to emerging voices, the goal is simple: give deserving artists an opportunity to showcase their music, reach new audiences, and become part of something bigger.\n\nIn an era where music moves faster than ever, Street Motion is about bringing back the essence of what made mixtapes special — the selection, the discovery, the exclusivity, and the connection between DJs, artists, and listeners.\n\nStreet Motion is an ongoing compilation series dedicated to breaking records, showcasing talent, and keeping the mixtape movement alive.\n\nWELCOME to STREET MOTION VOL.1"
+    "watch_url": "https://tunein.com/embed/player/s209909/",
+    "description": "Your now listening to Glockawear Radio live on DJ Alamo App"
   },
   "links": [
     {
@@ -187,6 +187,26 @@
         "url": "",
         "embed": "https://livemixtapes.com/embed/54313?theme=dark\"></iframe>",
         "thumbnail": "./media/thumb-external-1796789230463-040f4e75396c58-1796789237778.jpg",
+        "buttonText": "Play!",
+        "enabled": true
+      },
+      {
+        "id": "external-1796789466808-ff0a5d4aacb5a",
+        "provider": "custom",
+        "name": "ATL 2 Philly The Mixtape",
+        "url": "",
+        "embed": "https://livemixtapes.com/embed/52171?theme=dark\"></iframe>",
+        "thumbnail": "./media/thumb-external-1796789466808-ff0a5d4aacb5a-1796789745549.jpg",
+        "buttonText": "Play!",
+        "enabled": true
+      },
+      {
+        "id": "external-1796789648958-c3cbb5b7f62f98",
+        "provider": "custom",
+        "name": "Back 2 Rap",
+        "url": "",
+        "embed": "https://livemixtapes.com/embed/35358?theme=dark\"></iframe>",
+        "thumbnail": "./media/thumb-external-1796789648958-c3cbb5b7f62f98-1796789747719.jpg",
         "buttonText": "Play!",
         "enabled": true
       }
