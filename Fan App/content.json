@@ -169,6 +169,26 @@
         "thumbnail": "./media/thumb-external-1796788956694-176e6c7c233a2-1796788970983.jpg",
         "buttonText": "Play!",
         "enabled": true
+      },
+      {
+        "id": "external-1796789159277-d927c44b8f63a",
+        "provider": "custom",
+        "name": "Sign To Self",
+        "url": "",
+        "embed": "https://livemixtapes.com/embed/56705?theme=dark\"></iframe>",
+        "thumbnail": "./media/thumb-external-1796789159277-d927c44b8f63a-1796789236104.jpg",
+        "buttonText": "Play!",
+        "enabled": true
+      },
+      {
+        "id": "external-1796789230463-040f4e75396c58",
+        "provider": "custom",
+        "name": "Philly Season 4",
+        "url": "",
+        "embed": "https://livemixtapes.com/embed/54313?theme=dark\"></iframe>",
+        "thumbnail": "./media/thumb-external-1796789230463-040f4e75396c58-1796789237778.jpg",
+        "buttonText": "Play!",
+        "enabled": true
       }
     ]
   },
