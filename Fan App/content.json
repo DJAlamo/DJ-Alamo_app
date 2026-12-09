@@ -149,6 +149,26 @@
         "thumbnail": "./media/thumb-external-1796788432079-bdb27b3e23d57-1796788440499.jpg",
         "buttonText": "Play!",
         "enabled": true
+      },
+      {
+        "id": "external-1796788861448-3aae1c6eb3a708",
+        "provider": "custom",
+        "name": "The Take Over",
+        "url": "",
+        "embed": "https://livemixtapes.com/embed/59337?theme=dark\"></iframe>",
+        "thumbnail": "./media/thumb-external-1796788861448-3aae1c6eb3a708-1796788969288.jpg",
+        "buttonText": "Play!",
+        "enabled": true
+      },
+      {
+        "id": "external-1796788956694-176e6c7c233a2",
+        "provider": "custom",
+        "name": "Who Got The Juice, Vol. 1",
+        "url": "",
+        "embed": "https://livemixtapes.com/embed/59304?theme=dark\"></iframe>",
+        "thumbnail": "./media/thumb-external-1796788956694-176e6c7c233a2-1796788970983.jpg",
+        "buttonText": "Play!",
+        "enabled": true
       }
     ]
   },
