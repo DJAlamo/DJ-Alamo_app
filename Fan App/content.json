@@ -129,6 +129,26 @@
         "thumbnail": "./media/thumb-external-1796788136490-0726a206c6528-1796788156569.jpg",
         "buttonText": "Play!",
         "enabled": true
+      },
+      {
+        "id": "external-1796788343857-c272ba825b76a",
+        "provider": "custom",
+        "name": "Never Stop Running",
+        "url": "",
+        "embed": "https://livemixtapes.com/embed/60435?theme=dark\"></iframe>",
+        "thumbnail": "./media/thumb-external-1796788343857-c272ba825b76a-1796788438108.jpg",
+        "buttonText": "Play!",
+        "enabled": true
+      },
+      {
+        "id": "external-1796788432079-bdb27b3e23d57",
+        "provider": "custom",
+        "name": "Road 2 Riches",
+        "url": "",
+        "embed": "https://livemixtapes.com/embed/59363?theme=dark\"></iframe>",
+        "thumbnail": "./media/thumb-external-1796788432079-bdb27b3e23d57-1796788440499.jpg",
+        "buttonText": "Play!",
+        "enabled": true
       }
     ]
   },
