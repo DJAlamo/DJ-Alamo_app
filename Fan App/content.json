@@ -109,6 +109,26 @@
         "thumbnail": "./media/thumb-external-1785766448935-5615265f020d4-1785766463215.png",
         "buttonText": "Open Media",
         "enabled": true
+      },
+      {
+        "id": "external-1796786355345-ee5fffdb31bb6",
+        "provider": "custom",
+        "name": "Philadelphia Beast 3",
+        "url": "",
+        "embed": "https://livemixtapes.com/embed/11063?theme=dark\"></iframe>",
+        "thumbnail": "./media/thumb-external-1796786355345-ee5fffdb31bb6-1796786735986.jpg",
+        "buttonText": "Play!",
+        "enabled": true
+      },
+      {
+        "id": "external-1796786713487-6904208314b32",
+        "provider": "custom",
+        "name": "Hoody Season",
+        "url": "",
+        "embed": "https://livemixtapes.com/embed/16349?theme=dark\"></iframe>",
+        "thumbnail": "./media/thumb-external-1796786713487-6904208314b32-1796786738439.jpg",
+        "buttonText": "Play!",
+        "enabled": true
       }
     ]
   },
