@@ -129,6 +129,26 @@
         "thumbnail": "./media/thumb-external-1796786713487-6904208314b32-1796786738439.jpg",
         "buttonText": "Play!",
         "enabled": true
+      },
+      {
+        "id": "external-1796787468284-367d998bce848",
+        "provider": "custom",
+        "name": "Street Motion Vol 1",
+        "url": "",
+        "embed": "https://livemixtapes.com/embed/60608?theme=dark\"></iframe>",
+        "thumbnail": "./media/thumb-external-1796787468284-367d998bce848-1796787671266.jpg",
+        "buttonText": "Play!",
+        "enabled": true
+      },
+      {
+        "id": "external-1796787647299-0b0f0b1e152ac",
+        "provider": "custom",
+        "name": "Respect The DJ Pt. 30",
+        "url": "",
+        "embed": "https://livemixtapes.com/embed/60476?theme=dark\"></iframe>",
+        "thumbnail": "./media/thumb-external-1796787647299-0b0f0b1e152ac-1796787672890.jpg",
+        "buttonText": "Play!",
+        "enabled": true
       }
     ]
   },
