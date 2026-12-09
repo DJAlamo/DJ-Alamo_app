@@ -61,36 +61,6 @@
             "access": "public"
           }
         ]
-      },
-      {
-        "id": "collection-1786300660126-2ccb5952a4487",
-        "title": "Latest",
-        "items": [
-          {
-            "id": "item-1786400783780-17cf519b9c3418",
-            "title": "Respect The DJ",
-            "description": "",
-            "thumbnail": "./media/thumb-item-1786400783780-17cf519b9c3418-1786401027181.png",
-            "url": "./media/media-item-1786400783780-17cf519b9c3418-1786401025641.png",
-            "access": "public"
-          },
-          {
-            "id": "item-1786400918248-dfb2ea4711d638",
-            "title": "Fetty Surf",
-            "description": "",
-            "thumbnail": "./media/thumb-item-1786400918248-dfb2ea4711d638-1786401031686.png",
-            "url": "./media/media-item-1786400918248-dfb2ea4711d638-1786401030151.jpg",
-            "access": "public"
-          },
-          {
-            "id": "item-1789059318940-9310a293d06d9",
-            "title": "Meet & Greet",
-            "description": "",
-            "thumbnail": "./media/thumb-item-1789059318940-9310a293d06d9-1789059788163.png",
-            "url": "./media/media-item-1789059318940-9310a293d06d9-1789059785454.png",
-            "access": "public"
-          }
-        ]
       }
     ],
     "presentation": {
@@ -214,17 +184,6 @@
   },
   "supporters": [
     {
-      "id": "supporter-1789394439949-e373b3d5e4bc2",
-      "type": "collaborator",
-      "name": "Beann",
-      "tagline": "Never Stop Running",
-      "description": "Hosted By DJ Alamo",
-      "thumbnail": "./media/supporter-supporter-1789394439949-e373b3d5e4bc2-1789394708164.jpg",
-      "url": "https://livemixtapes.com/mixtape/beann-never-stop-running",
-      "buttonText": "Visit",
-      "enabled": true
-    },
-    {
       "id": "supporter-1789394698036-18bfcfe8543e48",
       "type": "collaborator",
       "name": "Set Me Free",
@@ -233,61 +192,6 @@
       "thumbnail": "./media/supporter-supporter-1789394698036-18bfcfe8543e48-1789394709466.jpg",
       "url": "https://youtu.be/AjTMWoxtu0I?si=u4HrCROmwR2cfhEY",
       "buttonText": "Visit",
-      "enabled": true
-    },
-    {
-      "id": "supporter-1791218842997-0570d69c27af6",
-      "type": "collaborator",
-      "name": "Respect The DJ PT. 30",
-      "tagline": "Hosted By Third World Don",
-      "description": "",
-      "thumbnail": "./media/supporter-supporter-1791218842997-0570d69c27af6-1791219606979.png",
-      "url": "https://livemixtapes.com/mixtape/respected-the-dj-pt-30",
-      "buttonText": "Go!",
-      "enabled": true
-    },
-    {
-      "id": "supporter-1793640279243-6e8a6d88266f3",
-      "type": "collaborator",
-      "name": "Who Go The Juice",
-      "tagline": "Mixtape",
-      "description": "new installment from the general Dj Alamo",
-      "thumbnail": "./media/supporter-supporter-1793640279243-6e8a6d88266f3-1793640305630.jpeg",
-      "url": "https://livemixtapes.com/mixtape/who-got-the-juice-1",
-      "buttonText": "GO!",
-      "enabled": true
-    },
-    {
-      "id": "supporter-1793648209518-3ce518f53579",
-      "type": "collaborator",
-      "name": "New Jack City ( Hustler Edition)",
-      "tagline": "Mix Tape",
-      "description": "#DJ MIX NEW INSTALLMENT FROM @IAMDJALAMO GET FAMILIAR AND TURN YOUR SPEAKERS UP .....",
-      "thumbnail": "./media/supporter-supporter-1793648209518-3ce518f53579-1793648221905.jpeg",
-      "url": "https://audiomack.com/dj-alamo/album/new-jack-city-hustler-edition",
-      "buttonText": "Go!",
-      "enabled": true
-    },
-    {
-      "id": "supporter-1795706670279-4d2ee434f54658",
-      "type": "collaborator",
-      "name": "Street Motion Vol 1",
-      "tagline": "DJ Alamo, Dj Imnit",
-      "description": "STREET MOTION VOL. 1 is a collab compilation project presented by IMNIT Records & Alamo Allstars LLC, hosted by DJ IMNIT & DJ Alamo.",
-      "thumbnail": "./media/supporter-supporter-1795706670279-4d2ee434f54658-1795706833257.png",
-      "url": "https://livemixtapes.com/mixtape/dj-alamo-street-motion",
-      "buttonText": "Go!",
-      "enabled": true
-    },
-    {
-      "id": "supporter-1795884357798-5b674552d5e4f8",
-      "type": "collaborator",
-      "name": "The Take Over Volume 1",
-      "tagline": "Eness/ Dj Alamo",
-      "description": "Eness & DJ Alamo reunite for another classic mixtape.  The Take Over represents what’s missing from the genre — a magnificent display of all the elements of Hip Hop (not rap music, to be clear).",
-      "thumbnail": "./media/supporter-supporter-1795884357798-5b674552d5e4f8-1795884365196.png",
-      "url": "https://livemixtapes.com/mixtape/eness-the-take-over",
-      "buttonText": "Go!",
       "enabled": true
     }
   ],
