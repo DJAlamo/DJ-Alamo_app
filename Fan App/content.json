@@ -111,42 +111,22 @@
         "enabled": true
       },
       {
-        "id": "external-1796786355345-ee5fffdb31bb6",
-        "provider": "custom",
-        "name": "Philadelphia Beast 3",
-        "url": "",
-        "embed": "https://livemixtapes.com/embed/11063?theme=dark\"></iframe>",
-        "thumbnail": "./media/thumb-external-1796786355345-ee5fffdb31bb6-1796786735986.jpg",
-        "buttonText": "Play!",
-        "enabled": true
-      },
-      {
-        "id": "external-1796786713487-6904208314b32",
-        "provider": "custom",
-        "name": "Hoody Season",
-        "url": "",
-        "embed": "https://livemixtapes.com/embed/16349?theme=dark\"></iframe>",
-        "thumbnail": "./media/thumb-external-1796786713487-6904208314b32-1796786738439.jpg",
-        "buttonText": "Play!",
-        "enabled": true
-      },
-      {
-        "id": "external-1796787468284-367d998bce848",
+        "id": "external-1796788052211-6e0c0f69df192",
         "provider": "custom",
         "name": "Street Motion Vol 1",
         "url": "",
         "embed": "https://livemixtapes.com/embed/60608?theme=dark\"></iframe>",
-        "thumbnail": "./media/thumb-external-1796787468284-367d998bce848-1796787671266.jpg",
+        "thumbnail": "./media/thumb-external-1796788052211-6e0c0f69df192-1796788154388.jpg",
         "buttonText": "Play!",
         "enabled": true
       },
       {
-        "id": "external-1796787647299-0b0f0b1e152ac",
+        "id": "external-1796788136490-0726a206c6528",
         "provider": "custom",
         "name": "Respect The DJ Pt. 30",
         "url": "",
         "embed": "https://livemixtapes.com/embed/60476?theme=dark\"></iframe>",
-        "thumbnail": "./media/thumb-external-1796787647299-0b0f0b1e152ac-1796787672890.jpg",
+        "thumbnail": "./media/thumb-external-1796788136490-0726a206c6528-1796788156569.jpg",
         "buttonText": "Play!",
         "enabled": true
       }
