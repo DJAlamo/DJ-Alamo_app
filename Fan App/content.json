@@ -16,9 +16,9 @@
     "animation": "float"
   },
   "chime": {
-    "enabled": false,
-    "url": "",
-    "volume": 0.65
+    "enabled": true,
+    "url": "./media/chime-1796819022110.mp3",
+    "volume": 0.6
   },
   "pillColor": "#444444",
   "innerSurface": {
