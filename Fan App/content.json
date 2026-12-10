@@ -193,6 +193,28 @@
       "url": "https://youtu.be/AjTMWoxtu0I?si=u4HrCROmwR2cfhEY",
       "buttonText": "Visit",
       "enabled": true
+    },
+    {
+      "id": "supporter-1796939606974-c9dfd148e0f5c",
+      "type": "supporter",
+      "name": "Glocawear Radio",
+      "tagline": "",
+      "description": "24/7 Radio",
+      "thumbnail": "./media/supporter-supporter-1796939606974-c9dfd148e0f5c-1796939759170.jpeg",
+      "url": "https://apps.apple.com/app/id1435929978",
+      "buttonText": "Go!",
+      "enabled": true
+    },
+    {
+      "id": "supporter-1796939744109-39a6fd1234c368",
+      "type": "supporter",
+      "name": "DJ Mofiya App",
+      "tagline": "Team Alamo",
+      "description": "Alamo Allstars DJ",
+      "thumbnail": "./media/supporter-supporter-1796939744109-39a6fd1234c368-1796939760707.png",
+      "url": "https://dj-mofiya.github.io/DJ-MOFIYA-APP/Fan%20App/",
+      "buttonText": "Visit Supporter",
+      "enabled": true
     }
   ],
   "community": {
