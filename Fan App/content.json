@@ -7,12 +7,12 @@
   "background": {
     "enabled": true,
     "type": "image",
-    "url": "./media/background-image-1795875528308.png"
+    "url": "./media/background-image-1797438149090.png"
   },
   "heroMedia": {
     "enabled": true,
     "type": "image",
-    "url": "./media/hero-image-1795706824590.png",
+    "url": "./media/hero-image-1797438152768.png",
     "animation": "float"
   },
   "chime": {
