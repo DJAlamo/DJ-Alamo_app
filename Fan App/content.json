@@ -184,17 +184,6 @@
   },
   "supporters": [
     {
-      "id": "supporter-1789394698036-18bfcfe8543e48",
-      "type": "collaborator",
-      "name": "Set Me Free",
-      "tagline": "DJ Alamo x Freeway",
-      "description": "Single",
-      "thumbnail": "./media/supporter-supporter-1789394698036-18bfcfe8543e48-1789394709466.jpg",
-      "url": "https://youtu.be/AjTMWoxtu0I?si=u4HrCROmwR2cfhEY",
-      "buttonText": "Visit",
-      "enabled": true
-    },
-    {
       "id": "supporter-1796939606974-c9dfd148e0f5c",
       "type": "supporter",
       "name": "Glocawear Radio",
@@ -230,5 +219,12 @@
     "enabled": true,
     "provider": "goat counter",
     "snippet": "<script data-goatcounter=\"https://djalamo.goatcounter.com/count\"\n        async src=\"//gc.zgo.at/count.js\"></script>"
+  },
+  "homeEmbed": {
+    "enabled": true,
+    "title": "Set Me Free",
+    "buttonText": "Play",
+    "embed": "https://www.youtube.com/embed/AjTMWoxtu0I",
+    "thumbnail": "./media/thumb-home-embed-1798010485097.jpeg"
   }
 }
