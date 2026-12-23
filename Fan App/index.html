@@ -174,6 +174,7 @@ animation-name:heroSpinFlat;
 /* LAUNCH INTRO */
 
 body.launchIntroPending .top,
+body.launchIntroPending #homeEmbedSection,
 body.launchIntroPending #communitySection,
 body.launchIntroPending #supportersSection,
 body.launchIntroPending #view-home,
@@ -538,6 +539,36 @@ font-size:12px;
 cursor:pointer;
 margin:8px auto 0;
 -webkit-tap-highlight-color:transparent;
+}
+
+/* HOME EMBED */
+
+#homeEmbedSection .card{
+padding:6px;
+margin:4px 0;
+}
+
+#homeEmbedSection .innerSurface{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+padding:6px 10px;
+}
+
+#homeEmbedThumb{
+width:32px;
+height:32px;
+border-radius:8px;
+}
+
+#homeEmbedTitle{
+flex:1;
+min-width:0;
+}
+
+#homeEmbedMount:not(.expanded){
+margin-top:0;
 }
 
 /* COMMUNITY */
@@ -1350,6 +1381,17 @@ i
 
 <div class="hero"></div>
 
+<section id="homeEmbedSection" class="hidden">
+<div class="card">
+<div class="innerSurface">
+<div id="homeEmbedThumb" class="externalMediaThumb">↗</div>
+<div id="homeEmbedTitle" class="externalMediaTitle"></div>
+<button id="homeEmbedExpandBtn" class="externalMediaExpandBtn" type="button" aria-controls="homeEmbedMount" aria-expanded="false">Expand</button>
+</div>
+<div id="homeEmbedMount" class="externalMediaEmbedMount hidden"></div>
+</div>
+</section>
+
 <section id="communitySection" class="hidden">
 <div class="card">
 <div class="communityHeader">
@@ -1512,6 +1554,8 @@ const POLL_INTERVAL=15000
 
 let previewMode=false
 let activeCommunityEmbed=""
+let activeHomeEmbedSource=""
+let homeEmbedHiddenByData=true
 let activeLiveAsset=""
 let activeBackgroundAsset=""
 let activeBackgroundVideo=null
@@ -3317,6 +3361,75 @@ mount.appendChild(iframe);
 
 }
 
+function renderHomeEmbed(d){
+
+const section=document.getElementById("homeEmbedSection");
+const thumb=document.getElementById("homeEmbedThumb");
+const title=document.getElementById("homeEmbedTitle");
+const button=document.getElementById("homeEmbedExpandBtn");
+const mount=document.getElementById("homeEmbedMount");
+const item=d.homeEmbed || {};
+
+const embed=String(item.embed || item.embedUrl || item.embedURL || item.embed_url || "").trim();
+const url=String(item.url || "").trim();
+const source=JSON.stringify({embed:embed,url:url});
+const enabled=item.enabled===true && Boolean(embed || url);
+const buttonText=item.buttonText || "Expand";
+
+if(!enabled || source!==activeHomeEmbedSource){
+mount.innerHTML="";
+mount.classList.remove("expanded");
+mount.classList.add("hidden");
+button.setAttribute("aria-expanded","false");
+}
+
+activeHomeEmbedSource=enabled ? source : "";
+homeEmbedHiddenByData=!enabled;
+section.classList.toggle("hidden",homeEmbedHiddenByData || activeView!=="home");
+
+if(!enabled){
+button.onclick=null;
+return;
+}
+
+const thumbnail=String(item.thumbnail || item.thumb || item.image || "").trim();
+
+if(thumb.dataset.thumbnail!==thumbnail){
+thumb.dataset.thumbnail=thumbnail;
+thumb.innerHTML="";
+
+if(thumbnail){
+const img=document.createElement("img");
+img.src=normalizeURL(thumbnail);
+img.alt="";
+thumb.appendChild(img);
+}else{
+thumb.textContent="↗";
+}
+}
+
+title.textContent=item.title || item.name || item.label || "Featured";
+button.textContent=mount.classList.contains("expanded") ? "Collapse" : buttonText;
+
+button.onclick=()=>{
+if(mount.classList.contains("expanded")){
+mount.classList.remove("expanded");
+mount.classList.add("hidden");
+mount.innerHTML="";
+button.textContent=buttonText;
+button.setAttribute("aria-expanded","false");
+return;
+}
+
+renderExternalEmbed(mount,item);
+mount.classList.remove("hidden");
+mount.classList.add("expanded");
+button.textContent="Collapse";
+button.setAttribute("aria-expanded","true");
+};
+
+}
+
 function createMediaSectionLabel(text){
 
 const label=document.createElement("div");
@@ -3458,15 +3571,10 @@ thumb.textContent="↗";
 const body=document.createElement("div");
 body.className="externalMediaBody";
 
-const provider=document.createElement("div");
-provider.className="externalMediaProvider";
-provider.textContent=item.provider || "External Media";
-
 const title=document.createElement("div");
 title.className="externalMediaTitle";
-title.textContent=item.name || item.title || item.provider || "Gallery";
+title.textContent=item.name || item.title || "Gallery";
 
-body.appendChild(provider);
 body.appendChild(title);
 
 if(item.description || item.desc){
@@ -3667,6 +3775,11 @@ function enforceViewPlacement(){
 
 const hero=document.querySelector(".hero");
 const supportersSection=document.getElementById("supportersSection");
+const homeEmbedSection=document.getElementById("homeEmbedSection");
+
+if(homeEmbedSection){
+homeEmbedSection.classList.toggle("hidden", homeEmbedHiddenByData || activeView!=="home");
+}
 
 if(hero){
 hero.classList.toggle("hidden", heroHiddenByData);
@@ -3731,7 +3844,15 @@ if(d.contactEmail){
 const a=document.createElement("a");
 
 a.className="btn";
+const contactURL=safeURL(String(d.contactEmail||"").trim());
+
+if(/^https?:\/\//i.test(contactURL)){
+a.href=contactURL;
+a.target="_blank";
+a.rel="noopener";
+}else{
 a.href=`mailto:${d.contactEmail}`;
+}
 a.textContent=d.contactLabel||"Connect";
 
 mount.appendChild(a);
@@ -3906,6 +4027,7 @@ communitySection.classList.add("hidden");
 
 }
 
+renderHomeEmbed(d);
 renderSupporters(d);
 renderLinks(d);
 renderMedia(d);
@@ -4022,15 +4144,6 @@ thumb.textContent=fallback;
 
 const body=document.createElement("div");
 body.className="supporterBody";
-
-if(item.type){
-
-const type=document.createElement("div");
-type.className="supporterType";
-type.textContent=item.type;
-body.appendChild(type);
-
-}
 
 if(item.name){
 
