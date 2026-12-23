@@ -675,6 +675,108 @@ height:520px;
 
 </div>
 
+<div class="moduleBlock" data-module="home-embed">
+
+<button type="button" class="moduleToggle">
+
+<div>
+
+<div class="moduleTitle">Home Embed</div>
+
+<div class="moduleHint">Feature one expandable embed directly below the Hero on Home.</div>
+
+</div>
+
+<div class="moduleArrow">›</div>
+
+</button>
+
+<div class="moduleContent">
+
+<div class="toggleRow" style="margin-top:12px;">
+
+<div class="tiny">Only enabled Home embeds with content appear in the Fan App.</div>
+
+<label style="display:flex;align-items:center;gap:10px;margin:0;">
+
+<span class="tiny">Enabled</span>
+
+<input id="homeEmbedEnabled" type="checkbox" style="width:auto;height:auto;">
+
+</label>
+
+</div>
+
+<div class="row" style="margin-top:12px;">
+
+<div class="col">
+
+<label>Title</label>
+
+<input id="homeEmbedTitle" type="text" placeholder="Featured">
+
+</div>
+
+<div class="col">
+
+<label>Button Label</label>
+
+<input id="homeEmbedButtonText" type="text" placeholder="Expand">
+
+</div>
+
+</div>
+
+<div class="row" style="margin-top:12px;">
+
+<div class="col">
+
+<label>Home Embed URL</label>
+
+<input id="homeEmbedUrl" type="text" placeholder="https://...">
+
+<div class="tiny">Paste an embeddable URL from a compatible provider.</div>
+
+</div>
+
+</div>
+
+<div class="row" style="margin-top:12px;">
+
+<div class="col">
+
+<label>Home Embed Thumbnail Upload</label>
+
+<input id="homeEmbedThumbFile" type="file" accept="image/png,image/jpeg,image/webp">
+
+<div class="tiny">Uploads automatically into Fan App/media/ during publish.</div>
+
+</div>
+
+</div>
+
+<div class="row" style="margin-top:12px;">
+
+<div class="col">
+
+<label>Home Embed Thumbnail URL (optional)</label>
+
+<input id="homeEmbedThumbnail" type="text" placeholder="https://.../thumb.jpg">
+
+</div>
+
+</div>
+
+<div class="btnRow">
+
+<button id="btnClearHomeEmbed" class="danger" type="button">Remove Home Embed</button>
+
+</div>
+
+</div>
+
+</div>
+
 <div class="moduleBlock" data-module="live">
 
 <button type="button" class="moduleToggle">
@@ -1380,6 +1482,20 @@ heroMediaUrl:$("heroMediaUrl"),
 heroMediaAnimation:$("heroMediaAnimation"),
 contactEmail:$("contactEmail"),
 contactLabel:$("contactLabel"),
+homeEmbedEnabled:$("homeEmbedEnabled"),
+
+homeEmbedTitle:$("homeEmbedTitle"),
+
+homeEmbedButtonText:$("homeEmbedButtonText"),
+
+homeEmbedUrl:$("homeEmbedUrl"),
+
+homeEmbedThumbFile:$("homeEmbedThumbFile"),
+
+homeEmbedThumbnail:$("homeEmbedThumbnail"),
+
+btnClearHomeEmbed:$("btnClearHomeEmbed"),
+
 liveEnabled:$("liveEnabled"),
 liveStatus:$("liveStatus"),
 liveWatchUrl:$("liveWatchUrl"),
@@ -1461,6 +1577,10 @@ let mediaTouched=false
 let supporterState=[]
 let supportersHydrated=false
 let supportersTouched=false
+let homeEmbedHydrated=false
+
+let homeEmbedTouched=false
+
 let communityHydrated=false
 let communityTouched=false
 let analyticsHydrated=false
@@ -1644,6 +1764,78 @@ el.linksList.appendChild(row)
 
 }
 
+
+function hydrateHomeEmbed(state){
+
+const item=state && typeof state==="object" && state.homeEmbed && typeof state.homeEmbed==="object" && !Array.isArray(state.homeEmbed)
+
+? state.homeEmbed
+
+: null
+
+homeEmbedHydrated=Boolean(item)
+
+homeEmbedTouched=false
+
+el.homeEmbedEnabled.checked=item?.enabled===true
+
+el.homeEmbedTitle.value=item?.title || item?.name || item?.label || ""
+
+el.homeEmbedButtonText.value=item?.buttonText || "Expand"
+
+el.homeEmbedUrl.value=item?.embed || item?.embedUrl || item?.embedURL || item?.embed_url || item?.url || ""
+
+el.homeEmbedThumbnail.value=item?.thumbnail || item?.thumb || item?.image || ""
+
+el.homeEmbedThumbFile.value=""
+
+}
+
+function buildHomeEmbed(){
+
+if(!(homeEmbedHydrated || homeEmbedTouched)) return null
+
+return{
+
+enabled:el.homeEmbedEnabled.checked===true,
+
+title:(el.homeEmbedTitle.value || "").trim(),
+
+buttonText:(el.homeEmbedButtonText.value || "Expand").trim() || "Expand",
+
+embed:(el.homeEmbedUrl.value || "").trim(),
+
+thumbnail:(el.homeEmbedThumbnail.value || "").trim()
+
+}
+
+}
+
+async function buildHomeEmbedForPublish(token){
+
+const item=buildHomeEmbed()
+
+if(!item)return null
+
+const thumbnailFile=el.homeEmbedThumbFile.files[0] || null
+
+if(thumbnailFile){
+
+log("Home embed thumbnail upload started.")
+
+item.thumbnail=await uploadMediaThumbnail(token,thumbnailFile,"home-embed")
+
+el.homeEmbedThumbnail.value=item.thumbnail
+
+el.homeEmbedThumbFile.value=""
+
+log(`Home embed thumbnail uploaded: ${item.thumbnail}`)
+
+}
+
+return item
+
+}
 
 function hydrateCommunity(state){
 
@@ -2782,6 +2974,10 @@ description:el.liveDescription.value.trim()
 }
 }
 
+const homeEmbed=buildHomeEmbed()
+
+if(homeEmbed) payload.homeEmbed=homeEmbed
+
 const mg=buildMediaGateway()
 if(mg) payload.mediaGateway=mg
 
@@ -3797,6 +3993,7 @@ hydrateInnerSurface(state)
 linkState=Array.isArray(state.links)?state.links:[]
 hydrateMediaGateway(state)
 hydrateSupporters(state)
+hydrateHomeEmbed(state)
 hydrateCommunity(state)
 hydrateAnalytics(state)
 
@@ -3866,6 +4063,8 @@ communityHydrated=true
 communityTouched=false
 analyticsHydrated=true
 analyticsTouched=false
+
+hydrateHomeEmbed({})
 
 renderLinks()
 renderMediaList()
@@ -4124,6 +4323,14 @@ pillColor:el.pillColor.value,
 innerSurface:await buildInnerSurfaceForPublish(token)
 }
 
+const homeEmbed=await buildHomeEmbedForPublish(token)
+
+if(homeEmbed){
+
+merged.homeEmbed=homeEmbed
+
+}
+
 const mg=await buildMediaGatewayForPublish(token)
 if(mg){
 merged.mediaGateway=mg
@@ -4314,6 +4521,30 @@ el.heroMediaFile.addEventListener("change",markDirty)
 el.heroMediaUrl.addEventListener("input",markDirty)
 el.heroMediaAnimation.addEventListener("change",markDirty)
 
+el.homeEmbedEnabled.addEventListener("change",()=>{homeEmbedTouched=true;markDirty()})
+
+el.homeEmbedTitle.addEventListener("input",()=>{homeEmbedTouched=true;markDirty()})
+
+el.homeEmbedButtonText.addEventListener("input",()=>{homeEmbedTouched=true;markDirty()})
+
+el.homeEmbedUrl.addEventListener("input",()=>{homeEmbedTouched=true;markDirty()})
+
+el.homeEmbedThumbFile.addEventListener("change",()=>{homeEmbedTouched=true;markDirty()})
+
+el.homeEmbedThumbnail.addEventListener("input",()=>{homeEmbedTouched=true;markDirty()})
+
+el.btnClearHomeEmbed.onclick=()=>{
+
+hydrateHomeEmbed({})
+
+homeEmbedTouched=true
+
+markDirty()
+
+log("Home embed removed from publish state.")
+
+}
+
 el.supporterType.addEventListener("change",()=>{supportersTouched=true;markDirty()})
 el.supporterName.addEventListener("input",()=>{supportersTouched=true;markDirty()})
 el.supporterTagline.addEventListener("input",()=>{supportersTouched=true;markDirty()})
@@ -4423,6 +4654,7 @@ renderLinks()
 renderMediaList()
 renderExternalMediaList()
 renderSupporters()
+hydrateHomeEmbed({})
 hydrateCommunity({})
 hydrateAnalytics({})
 hydrateBackground({})
